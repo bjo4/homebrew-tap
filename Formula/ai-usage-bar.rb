@@ -1,8 +1,8 @@
 class AiUsageBar < Formula
   desc "Multi-account switching and quota checks for Claude Code, Codex and Antigravity CLI"
   homepage "https://github.com/bjo4/ai-usage-bar"
-  url "https://github.com/bjo4/ai-usage-bar/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "38d37af38f86b2239a2d507dc4a508aa03e18f071f3870a36d9b38c66f4ed4eb"
+  url "https://github.com/bjo4/ai-usage-bar/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "575daef7a03b23afcff033125e28916eb31c656a9c12912348f2f6e07db85432"
   license "MIT"
 
   depends_on :macos
@@ -10,7 +10,7 @@ class AiUsageBar < Formula
 
   def install
     libexec.install Dir["bin/*"]
-    %w[claude-usage codex-usage agy-account].each { |f| bin.install_symlink libexec/f }
+    %w[ai-usage claude-usage codex-usage agy-account].each { |f| bin.install_symlink libexec/f }
     pkgshare.install "shell/ai-usage.zsh", "config.example.json"
   end
 
@@ -20,11 +20,14 @@ class AiUsageBar < Formula
         echo 'source "#{opt_pkgshare}/ai-usage.zsh"' >> ~/.zshrc
 
       帳號設定檔：~/.config/ai-usage/config.json（範例：#{opt_pkgshare}/config.example.json）
+      所有帳號一起看：ai-usage（持續更新：ai-usage watch）
+      Claude Code 狀態列：ai-usage statusline --install
       選單列 App：brew install --cask bjo4/tap/ai-usage
     EOS
   end
 
   test do
+    assert_match "ai-usage", shell_output("#{bin}/ai-usage --help")
     assert_equal "personal", shell_output("#{bin}/claude-usage --default").strip
     assert_equal "personal", shell_output("#{bin}/codex-usage --default").strip
   end
