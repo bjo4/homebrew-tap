@@ -1,17 +1,17 @@
 class AiUsageBar < Formula
   desc "Multi-account switching and quota checks for Claude Code, Codex and Antigravity CLI"
   homepage "https://github.com/bjo4/ai-usage-bar"
-  url "https://github.com/bjo4/ai-usage-bar/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "575daef7a03b23afcff033125e28916eb31c656a9c12912348f2f6e07db85432"
+  url "https://github.com/bjo4/ai-usage-bar/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "cb94ed80130919dfda1beb107004e7ca3a1441e401bcaa7b1a2beaafd4b12c62"
   license "MIT"
 
   depends_on :macos
   uses_from_macos "python"
 
   def install
-    libexec.install Dir["bin/*"]
-    %w[ai-usage claude-usage codex-usage agy-account].each { |f| bin.install_symlink libexec/f }
-    pkgshare.install "shell/ai-usage.zsh", "config.example.json"
+    libexec.install "bin", "src"
+    %w[ai-usage claude-usage codex-usage agy-account].each { |f| bin.install_symlink libexec/"bin"/f }
+    pkgshare.install "shell/ai-usage.zsh", "shell/ai-usage.bash", "config.example.json"
   end
 
   def caveats
@@ -20,7 +20,7 @@ class AiUsageBar < Formula
         echo 'source "#{opt_pkgshare}/ai-usage.zsh"' >> ~/.zshrc
 
       帳號設定檔：~/.config/ai-usage/config.json（範例：#{opt_pkgshare}/config.example.json）
-      所有帳號一起看：ai-usage（持續更新：ai-usage watch）
+      所有帳號一起看：ai-usage（持續更新：ai-usage watch；用量記錄：ai-usage log）
       Claude Code 狀態列：ai-usage statusline --install
       選單列 App：brew install --cask bjo4/tap/ai-usage
     EOS

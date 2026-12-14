@@ -1,6 +1,6 @@
 cask "ai-usage" do
-  version "1.1.0"
-  sha256 "bf589732eedb2fc78d4940f216d8bf416f5340a3e0b0a90ccc9464c6b6e7b8ca"
+  version "1.2.0"
+  sha256 "9b77ce4ef1658e000170e63f9856a91143c00a6e83eaf8474f31ca70626fd50d"
 
   url "https://github.com/bjo4/ai-usage-bar/releases/download/v#{version}/AI-Usage-#{version}.zip"
   name "AI Usage"
