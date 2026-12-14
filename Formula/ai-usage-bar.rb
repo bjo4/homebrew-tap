@@ -9,9 +9,10 @@ class AiUsageBar < Formula
   uses_from_macos "python"
 
   def install
-    libexec.install "bin", "src"
+    libexec.install "bin", "src", "shell"
     %w[ai-usage claude-usage codex-usage agy-account].each { |f| bin.install_symlink libexec/"bin"/f }
-    pkgshare.install "shell/ai-usage.zsh", "shell/ai-usage.bash", "config.example.json"
+    pkgshare.install_symlink libexec/"shell/ai-usage.zsh", libexec/"shell/ai-usage.bash"
+    pkgshare.install "config.example.json"
   end
 
   def caveats
@@ -28,6 +29,7 @@ class AiUsageBar < Formula
 
   test do
     assert_match "ai-usage", shell_output("#{bin}/ai-usage --help")
+    assert_match "ai-usage.zsh", shell_output("#{bin}/ai-usage init zsh")
     assert_equal "personal", shell_output("#{bin}/claude-usage --default").strip
     assert_equal "personal", shell_output("#{bin}/codex-usage --default").strip
   end
