@@ -11,7 +11,7 @@ cask "ai-usage" do
 
   app "AI Usage.app"
 
-  # App 只有 ad-hoc 簽章、沒有經過 Apple 公證：移除下載隔離標記，才能直接開啟
+  # The app is ad-hoc signed and not notarized by Apple: remove the quarantine flag so that it opens.
   postflight do
     system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/AI Usage.app"]
   end
@@ -24,6 +24,6 @@ cask "ai-usage" do
   ]
 
   caveats <<~EOS
-    搭配多帳號指令：brew install bjo4/tap/ai-usage-bar
+    The commands that go with it (claude-as, codex-alt, ai-auto…): brew install bjo4/tap/ai-usage-bar
   EOS
 end

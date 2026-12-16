@@ -1,0 +1,52 @@
+name: brew
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brew-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    name: Install and test from this tap
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Use this checkout as bjo4/tap
+        run: |
+          tap_dir="$(brew --repository)/Library/Taps/bjo4/homebrew-tap"
+          mkdir -p "$(dirname "$tap_dir")"
+          ln -s "$GITHUB_WORKSPACE" "$tap_dir"
+          brew tap | grep -x bjo4/tap
+      - name: Formula — install and test
+        run: |
+          brew install bjo4/tap/ai-usage-bar
+          brew test bjo4/tap/ai-usage-bar
+      - name: Formula — the shell functions load in zsh and bash
+        run: |
+          zsh -fc 'eval "$(ai-usage init zsh)"; whence -w claude-as codex-alt agy-auto ai-auto'
+          bash --noprofile --norc -c 'eval "$(ai-usage init bash)"; type -t claude-as codex-alt agy-auto ai-auto'
+          test -f "$(brew --prefix)/share/ai-usage-bar/ai-usage.fish"
+          test -f "$(brew --prefix)/share/ai-usage-bar/config.example.json"
+      - name: Cask — install the app and check that it starts and scores accounts correctly
+        run: |
+          brew install --cask bjo4/tap/ai-usage
+          app="/Applications/AI Usage.app"
+          version="$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")"
+          echo "installed app version: $version"
+          test "$version" = "$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/ai-usage.rb)"
+          lipo -archs "$app/Contents/MacOS/AIUsage"
+          # the scoring cases of that release, from the project's repository
+          curl -fsSL -o "$RUNNER_TEMP/score_vectors.json" "https://raw.githubusercontent.com/bjo4/ai-usage-bar/v$version/tests/score_vectors.json"
+          "$app/Contents/MacOS/AIUsage" --selftest "$RUNNER_TEMP/score_vectors.json"
