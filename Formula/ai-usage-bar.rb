@@ -1,8 +1,8 @@
 class AiUsageBar < Formula
   desc "Multi-account switching and quota checks for Claude Code, Codex and Antigravity CLI"
   homepage "https://github.com/bjo4/ai-usage-bar"
-  url "https://github.com/bjo4/ai-usage-bar/archive/refs/tags/v1.4.1.tar.gz"
-  sha256 "f4141fca6f6d122c1c0f2d379a6c946fb3b8b399704c3edca52d49cb6a23a4e0"
+  url "https://github.com/bjo4/ai-usage-bar/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "c63696fcc9d67bf6b88ca1c52ee699509b0e701b4da7ba9b9f6e4a0c3fbe252a"
   license "MIT"
 
   depends_on :macos
